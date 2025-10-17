@@ -29,7 +29,7 @@
   },
   "scripts": {
     "cleanup": "rimraf dist",
-    "dev": "tsdown --watch",
+    "dev": "node init && tsdown --watch",
     "lint": "eslint src --quiet",
     "lint:fix": "eslint src --fix",
     "lint:styles": "run-script-os",
@@ -39,9 +39,9 @@
     "lint:styles:fix:default": "stylelint \"src/**/*.{scss,sass,vue}\" --fix --cache --custom-formatter $(pwd)/../../../packages/@n8n/stylelint-config/dist/formatter-summary.js",
     "lint:styles:fix:windows": "stylelint \"src/**/*.{scss,sass,vue}\" --fix --cache --custom-formatter \"%cd%/../../../packages/@n8n/stylelint-config/dist/formatter-summary.js\"",
     "typecheck": "vue-tsc --noEmit",
-    "build:backend": "tsdown",
-    "build:frontend": "vite build",
-    "build": "pnpm cleanup && pnpm run \"/^build:.*/\"",
+    "build:backend": "node init && tsdown",
+    "build:frontend": "node init && vite build",
+    "build": "node init && pnpm cleanup && pnpm run \"/^build:.*/\"",
     "preview": "vite preview"
   },
   "peerDependencies": {
